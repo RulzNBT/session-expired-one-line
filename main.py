@@ -1,15 +1,20 @@
-"""Write the one-line session-expired notice that hurts to /output/entry.txt."""
+"""The session-expired notice that hurts, one line, to /output/entry.txt."""
 
 import os
 
-LINE = "Your session has expired. You checked 'Remember me.' We didn't."
+SENTENCES = [
+    "Your session has expired.",
+    "You checked 'Remember me.'",
+    "We didn't.",
+]
+TARGET = "/output/entry.txt"
 
 
-def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
-        f.write(LINE)
+def write_notice():
+    os.makedirs(os.path.dirname(TARGET), exist_ok=True)
+    with open(TARGET, "w", encoding="utf-8", newline="") as handle:
+        handle.write(" ".join(SENTENCES))
 
 
 if __name__ == "__main__":
-    main()
+    write_notice()
